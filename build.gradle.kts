@@ -162,7 +162,8 @@ configure<PublishingExtension> {
     }
 
     repositories {
-        if (properties.containsKey("snapshot")) {
+        // CI supplies the full snapshot version. Keep supporting the original -Psnapshot flag.
+        if (project.version.toString().endsWith("-SNAPSHOT") || providers.gradleProperty("snapshot").isPresent) {
             maven("https://repo.plasmoverse.com/snapshots") {
                 name = "PlasmoVerseSnapshots"
 
