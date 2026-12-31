@@ -26,6 +26,10 @@ Add-on bundled with [LavaPlayer fork](https://github.com/lavalink-devs/lavaplaye
    - For Fabric or Forge, install the library in `~/mods`.
 3. Restart the server
 
+On Bukkit-compatible servers, the library registers with Plasmo Voice if it is enabled when the library starts. Otherwise the library runs in standalone mode. Fabric and Forge still require Plasmo Voice.
+
+The Bukkit entry point targets Java 11. LavaSrc features that use the bundled `dev.schlaubi.lyrics` classes require Java 17 or newer.
+
 ## Adding to the project (For developers)
 ### Kotlin DSL
 ```kotlin
@@ -73,3 +77,7 @@ Add `vc-addon-lavaplayer-lib` to `plugin.yml` `depend`:
 depend:
   - vc-addon-lavaplayer-lib
 ```
+
+## Offline checks
+
+With the Gradle distribution, Java 11 toolchain and build dependencies cached, run `./gradlew --offline test`. The tests load the shaded JAR with small Bukkit and Plasmo Voice fixtures and inspect its contents. They require no game server or media.

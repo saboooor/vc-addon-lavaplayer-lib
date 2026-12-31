@@ -44,6 +44,9 @@ dependencies {
     bundled(libs.lavaplayer) {
         exclude("org.slf4j")
     }
+
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 tasks {
@@ -128,6 +131,13 @@ tasks {
         }
         relocate("mozilla", "su.plo.voice.lavaplayer.libs.mozilla")
         relocate("certificates", "su.plo.voice.lavaplayer.libs.certificates")
+    }
+
+    test {
+        useJUnitPlatform()
+        val addonJar = shadowJar.flatMap { it.archiveFile }
+        inputs.file(addonJar)
+        systemProperty("addon.jar", addonJar.get().asFile)
     }
 
     build {

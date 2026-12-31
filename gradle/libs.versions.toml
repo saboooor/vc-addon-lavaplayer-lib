@@ -18,6 +18,9 @@ lavaplayer = { module = "dev.arbjerg:lavaplayer", version.ref = "lavaplayer" }
 lavaplayer-youtube = { module = "dev.lavalink.youtube:common", version.ref = "lavaplayer-youtube-source" }
 lavasrc = { module = "com.github.topi314.lavasrc:lavasrc", version.ref = "lavasrc" }
 
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version = "5.14.5" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 pv-entrypoints = { id = "su.plo.voice.plugin.entrypoints", version.ref = "pv-gradle-plugin" }
