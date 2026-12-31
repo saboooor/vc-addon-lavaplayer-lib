@@ -1,3 +1,5 @@
+import java.util.zip.ZipFile
+
 val plasmoVoiceVersion: String by rootProject
 
 plugins {
@@ -55,11 +57,7 @@ tasks {
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
         filesMatching("plugin.yml") {
             filter { line ->
-                if (line.startsWith("depend: [PlasmoVoice]")) {
-                    "softdepend: [PlasmoVoice]"
-                } else {
-                    line
-                }
+                line.replaceFirst(Regex("""^depend\s*:"""), "softdepend:")
             }
         }
     }
@@ -67,6 +65,18 @@ tasks {
     shadowJar {
         configurations = listOf(project.configurations.shadow.get())
         mergeServiceFiles()
+
+        // The entrypoint generator declares PlasmoVoice as required. Check the shipped descriptor.
+        doLast {
+            ZipFile(archiveFile.get().asFile).use { jar ->
+                val entry = jar.entries().asSequence().single { it.name == "plugin.yml" }
+                val descriptor = jar.getInputStream(entry).bufferedReader().use { it.readText() }
+                check(!Regex("""(?m)^depend\s*:""").containsMatchIn(descriptor))
+                check(Regex("""(?m)^softdepend\s*:\s*(?:\[\s*|-[ \t]*)['"]?PlasmoVoice['"]?\s*]?\s*$""")
+                    .containsMatchIn(descriptor)) { "Expected optional PlasmoVoice dependency in plugin.yml" }
+                check(jar.getEntry("su/plo/voice/lavaplayer/BukkitEntryPoint.class") != null)
+            }
+        }
 
         archiveBaseName.set(rootProject.name)
         archiveClassifier.set("")
